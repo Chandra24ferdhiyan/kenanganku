@@ -1,0 +1,166 @@
+/* ── Base & Viewport Lock (No Overflow-X) ─────────────── */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+  max-width: 100%;
+  width: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  overflow-x: hidden;
+  max-width: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: #FAF6F0;
+  background-image: url('../assets/bg-paper-shadows.jpg');
+  background-attachment: fixed;
+  background-position: center top;
+  background-size: cover;
+  background-repeat: no-repeat;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Touch Optimization & Minimum Hit-Boxes ────────────── */
+button, a, input, select, textarea {
+  -webkit-tap-highlight-color: rgba(212, 175, 55, 0.15);
+}
+
+.touch-min {
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── Scrollbar ────────────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #DCCABB; border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: #AFA092; }
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* ── 3D Flip Card ────────────────────────────────────── */
+.perspective-1000 { perspective: 1000px; }
+.transform-style-3d { transform-style: preserve-3d; }
+.backface-hidden { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.rotate-y-180 { transform: rotateY(180deg); }
+.card-flipped { transform: rotateY(180deg); }
+
+/* ── Vinyl Spin ──────────────────────────────────────── */
+@keyframes spinVinylRecord {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.spin-vinyl { animation: spinVinylRecord 8s linear infinite; }
+.spin-vinyl-paused { animation-play-state: paused; }
+
+/* ── Equalizer Bars ──────────────────────────────────── */
+.sound-bar {
+  width: 2px;
+  border-radius: 9999px;
+  background-color: #D4AF37;
+  animation: soundWave 1.2s ease-in-out infinite alternate;
+}
+.sound-bar:nth-child(1) { height: 4px; animation-delay: 0.1s; }
+.sound-bar:nth-child(2) { height: 12px; animation-delay: 0.3s; }
+.sound-bar:nth-child(3) { height: 8px; animation-delay: 0.15s; }
+.sound-bar:nth-child(4) { height: 16px; animation-delay: 0.4s; }
+.sound-bar:nth-child(5) { height: 7px; animation-delay: 0.25s; }
+.sound-bar-paused { animation-play-state: paused; height: 3px !important; }
+@keyframes soundWave {
+  0% { height: 3px; }
+  100% { height: 18px; }
+}
+
+/* ── Gold Flakes & Ambient Falling Canvases ──────────── */
+#gold-flake-canvas,
+#ambient-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 3;
+}
+#ambient-canvas {
+  z-index: 4;
+}
+
+/* ── Masterpiece Capsule Styling ─────────────────────── */
+.capsule-outer {
+  background: rgba(255, 255, 255, 0.42);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(240, 218, 208, 0.85);
+  box-shadow: 0 20px 60px -15px rgba(180, 130, 110, 0.08), 0 0 0 1px rgba(255, 255, 255, 0.6) inset;
+}
+.capsule-inner {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.82) 100%);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid #E8C5BA;
+  box-shadow: 0 6px 30px rgba(190, 140, 120, 0.12), inset 0 1px 2px rgba(255, 255, 255, 0.95);
+}
+
+/* ── Mobile Floating Navigation Dock ────────────────── */
+.mobile-bottom-nav {
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(232, 197, 186, 0.85);
+  box-shadow: 0 12px 36px -4px rgba(180, 130, 110, 0.22), 0 0 0 1px rgba(255, 255, 255, 0.8) inset;
+}
+
+/* ── Map Pin ─────────────────────────────────────────── */
+.custom-map-pin { background: transparent; border: none; }
+.map-pin-pulse { transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.map-pin-pulse:hover { transform: scale(1.15) translateY(-3px); }
+
+/* ── Section Scroll Offset ───────────────────────────── */
+[id^="section-"] { scroll-margin-top: 72px; }
+
+/* ── Card Entrance Animation ─────────────────────────── */
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.card-enter { animation: fadeSlideUp 0.4s ease-out both; }
+
+/* ── Glass Surface ───────────────────────────────────── */
+.glass-surface {
+  background: rgba(255,255,255,0.76);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+/* ── Focus Rings & Accessible Inputs ─────────────────── */
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(196,95,75,0.25);
+}
+
+/* Prevent iOS zooming by keeping font size at least 16px on focus for mobile */
+@media (max-width: 640px) {
+  input, select, textarea {
+    font-size: 16px !important;
+  }
+}
+
+/* ── Leaflet Override ────────────────────────────────── */
+.leaflet-popup-content-wrapper { border-radius: 16px !important; box-shadow: 0 4px 24px rgba(0,0,0,0.12) !important; }
+.leaflet-popup-tip { display: none; }
+.leaflet-control-attribution { display: none !important; }
+#journey-map, .leaflet-container {
+  isolation: isolate;
+  z-index: 1 !important;
+}
