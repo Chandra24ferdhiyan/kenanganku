@@ -685,14 +685,33 @@
           chordIdx = (chordIdx + 1) % chordProgressions.length;
           playChord(chordProgressions[chordIdx]);
           synthTimer += 2;
-          currentTimeText.innerText = formatTime(synthTimer % 225);
-          durationText.innerText = "3:45";
-          seekBar.style.width = `${((synthTimer % 225) / 225) * 100}%`;
+          if (heroCurrentTime) heroCurrentTime.innerText = formatTime(synthTimer % 225);
+          if (heroDuration) heroDuration.innerText = "3:45";
+          if (heroSeekBar) heroSeekBar.style.width = `${((synthTimer % 225) / 225) * 100}%`;
         }, 2000);
       } catch (err) {
         console.warn("Web Audio API not supported", err);
       }
     }
+
+    // iOS Audio Context & Touch Unlock Handler
+    const unlockAudioForIOS = () => {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (AudioCtx && !audioContext) {
+          audioContext = new AudioCtx();
+        }
+        if (audioContext && audioContext.state === 'suspended') {
+          audioContext.resume().catch(() => {});
+        }
+      } catch (e) {}
+      window.removeEventListener('touchstart', unlockAudioForIOS);
+      window.removeEventListener('touchend', unlockAudioForIOS);
+      window.removeEventListener('click', unlockAudioForIOS);
+    };
+    window.addEventListener('touchstart', unlockAudioForIOS, { passive: true });
+    window.addEventListener('touchend', unlockAudioForIOS, { passive: true });
+    window.addEventListener('click', unlockAudioForIOS, { passive: true });
 
     function stopDreamPopSynth() {
       if (synthInterval) clearInterval(synthInterval);
@@ -809,12 +828,8 @@
               </div>
 
               <!-- Action Bar (Thumb-friendly >= 44px) -->
-              <div class="pt-2 border-t border-surface-100 flex items-center justify-between">
-                <button class="like-btn min-h-[44px] min-w-[44px] text-xs flex items-center gap-1.5 text-surface-500 hover:text-accent-500 transition px-2 rounded-lg" data-id="${item.id}">
-                  <i class="fa-solid fa-heart ${item.likes > 0 ? 'text-accent-500' : 'text-surface-300'} text-xs"></i>
-                  <span class="font-semibold text-xs">${item.likes || 0}</span>
-                </button>
-                <button class="flip-card-btn min-h-[44px] text-xs text-surface-700 hover:text-surface-900 font-semibold flex items-center gap-1.5 bg-surface-50 hover:bg-surface-100 px-3.5 py-2 rounded-xl transition" data-id="${item.id}">
+              <div class="pt-2 border-t border-surface-100 flex items-center justify-end">
+                <button class="flip-card-btn w-full min-h-[44px] text-xs text-surface-700 hover:text-surface-900 font-semibold flex items-center justify-center gap-1.5 bg-surface-50 hover:bg-surface-100 active:bg-surface-200 px-3.5 py-2 rounded-xl transition cursor-pointer" data-id="${item.id}">
                   Buka Catatan <i class="fa-solid fa-arrow-right text-[10px]"></i>
                 </button>
               </div>
@@ -925,20 +940,6 @@
           }
         });
       }
-
-      document.querySelectorAll('.like-btn').forEach(btn => {
-        btn.onclick = (e) => {
-          e.stopPropagation();
-          const id = btn.getAttribute('data-id');
-          const item = memories.find(m => m.id === id);
-          if (item) {
-            item.likes = (item.likes || 0) + 1;
-            saveState();
-            renderMemories();
-            showToast(`Menyukai "${item.title}"`, "fa-heart");
-          }
-        };
-      });
 
       document.querySelectorAll('.view-lightbox-btn').forEach(btn => {
         btn.onclick = (e) => {
@@ -1079,7 +1080,8 @@
         zoomControl: false,
         attributionControl: false,
         fadeAnimation: true,
-        zoomAnimation: true
+        zoomAnimation: true,
+        tap: false // Crucial for iOS Safari / iPhone touch tap handling
       }).setView([-7.25, 110.50], 8);
 
       if (L.control && L.control.zoom) {
