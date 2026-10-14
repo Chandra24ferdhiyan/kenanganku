@@ -207,7 +207,7 @@
     }
 
     // Force override if old placeholder names are cached, outdated anniversary date, or outdated music url
-    if (appConfig.partner1 === "Rian" || !appConfig.partner1 || !appConfig.partner2 || !appConfig.startDate || appConfig.startDate.includes("2025") || appConfig.startDate.includes("2024") || !appConfig.music || appConfig.music.url === "genuine") {
+    if (appConfig.partner1 === "Rian" || !appConfig.partner1 || !appConfig.partner2 || !appConfig.startDate || appConfig.startDate.includes("2025") || appConfig.startDate.includes("2024") || !appConfig.music || appConfig.music.url === "genuine" || (appConfig.music.url && appConfig.music.url.includes("about-you.mp3"))) {
       appConfig.partner1 = "Chandra";
       appConfig.partner2 = "Reva";
       appConfig.startDate = "2018-10-02T00:00:00";
@@ -576,14 +576,17 @@
             const artist = appConfig.music && appConfig.music.artist ? appConfig.music.artist : 'The 1975';
             showToast(`Memutar '${title}' — ${artist}`, "fa-music");
           }).catch((err) => {
-            console.warn("Audio playback issue, attempting alternate path fallback:", err);
-            const fallbackPath = audio.src.includes('about-you.mp3') ? 'assets/The 1975  About You.mp3' : 'assets/about-you.mp3';
-            audio.src = encodeURI(fallbackPath);
-            audio.load();
-            audio.play().then(() => {
-              setPlayingUIState(true);
-              showToast("Memutar 'About You' — The 1975", "fa-music");
-            }).catch(() => playGenuineTrack());
+            console.warn("Audio playback issue, attempting fallback:", err);
+            if (audio.src && audio.src.includes('about-you.mp3')) {
+              audio.src = encodeURI('assets/The 1975  About You.mp3');
+              audio.load();
+              audio.play().then(() => {
+                setPlayingUIState(true);
+                showToast("Memutar 'About You' — The 1975", "fa-music");
+              }).catch(() => playGenuineTrack());
+            } else {
+              playGenuineTrack();
+            }
           });
         } else {
           playGenuineTrack();
