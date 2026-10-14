@@ -8,7 +8,7 @@
         title: "About You",
         artist: "The 1975",
         album: "Being Funny in a Foreign Language",
-        url: "assets/about-you.mp3"
+        url: "assets/The 1975  About You.mp3"
       }
     };
 
@@ -212,6 +212,9 @@
       appConfig.partner2 = "Reva";
       appConfig.startDate = "2018-10-02T00:00:00";
       appConfig.music = DEFAULT_CONFIG.music;
+      localStorage.setItem('love_story_config_v3', JSON.stringify(appConfig));
+    } else if (appConfig.music && appConfig.music.title === "About You") {
+      appConfig.music.url = DEFAULT_CONFIG.music.url;
       localStorage.setItem('love_story_config_v3', JSON.stringify(appConfig));
     }
 
@@ -525,7 +528,7 @@
       if (heroSongArtist) heroSongArtist.innerText = track.artist || 'The 1975';
       if (audio) {
         if (track.url && track.url !== 'synth' && track.url !== 'synth-piano') {
-          audio.src = track.url;
+          audio.src = encodeURI(track.url);
           if (typeof audio.load === 'function') audio.load();
         } else {
           audio.removeAttribute('src');
@@ -573,8 +576,14 @@
             const artist = appConfig.music && appConfig.music.artist ? appConfig.music.artist : 'The 1975';
             showToast(`Memutar '${title}' — ${artist}`, "fa-music");
           }).catch((err) => {
-            console.warn("Audio playback issue, attempting fallback:", err);
-            playGenuineTrack();
+            console.warn("Audio playback issue, attempting alternate path fallback:", err);
+            const fallbackPath = audio.src.includes('about-you.mp3') ? 'assets/The 1975  About You.mp3' : 'assets/about-you.mp3';
+            audio.src = encodeURI(fallbackPath);
+            audio.load();
+            audio.play().then(() => {
+              setPlayingUIState(true);
+              showToast("Memutar 'About You' — The 1975", "fa-music");
+            }).catch(() => playGenuineTrack());
           });
         } else {
           playGenuineTrack();
