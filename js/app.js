@@ -786,7 +786,7 @@
 
               <!-- Photo Frame -->
               <div class="relative w-full h-[255px] bg-[#ECE6DD] rounded-[1.05rem] overflow-hidden group/img select-none">
-                <img id="card-img-${item.id}" src="${photos[0]}" alt="${item.title}" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover/img:scale-[1.04]" onerror="this.src='https://placehold.co/600x400/ECE6DD/5B534C?text=Kenangan'">
+                <img id="card-img-${item.id}" src="${photos[0]}" alt="${item.title}" loading="lazy" decoding="async" data-id="${item.id}" class="card-photo-tap w-full h-full object-cover cursor-pointer transition-transform duration-700 ease-out group-hover/img:scale-[1.04]" onerror="this.src='https://placehold.co/600x400/ECE6DD/5B534C?text=Kenangan'">
 
                 <div class="absolute inset-0 bg-gradient-to-t from-black/45 via-black/10 to-transparent opacity-0 group-hover/img:opacity-100 transition-opacity duration-300 flex items-center justify-center pointer-events-none z-10">
                   <button class="view-lightbox-btn pointer-events-auto min-h-[40px] px-4 py-1.5 rounded-full bg-[#151312]/90 backdrop-blur-md text-[#F6F2EB] border border-[#D8BF92]/40 text-[10px] font-medium uppercase tracking-[0.2em] shadow-lg hover:bg-[#151312] flex items-center justify-center gap-1.5 cursor-pointer" data-id="${item.id}">
@@ -999,7 +999,7 @@
         });
       }
 
-      document.querySelectorAll('.view-lightbox-btn').forEach(btn => {
+      document.querySelectorAll('.view-lightbox-btn, .card-photo-tap').forEach(btn => {
         btn.onclick = (e) => {
           e.stopPropagation();
           const id = btn.getAttribute('data-id');
