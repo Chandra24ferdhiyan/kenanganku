@@ -673,7 +673,7 @@
         bg: 'linear-gradient(160deg, #161412 0%, #261E19 55%, #0D0C0B 100%)',
         html: `
           <div class="wrapped-slide-anim space-y-5">
-            <img src="assets/logo-crest.png" alt="C&R" class="w-10 h-10 mx-auto brightness-[2.4] opacity-90">
+            <img src="assets/logo-crest.png" alt="C&amp;R" class="w-14 h-14 mx-auto object-contain drop-shadow-[0_6px_18px_rgba(0,0,0,0.45)]">
             <h3 class="font-bodoni text-3xl font-normal leading-snug text-[#FAF6F0]">Terima kasih telah terus berjalan bersama.</h3>
             <p class="font-cormorant italic text-lg text-[#D8BF92] max-w-xs mx-auto">"${cfg.quote}"</p>
             <p class="text-[9.5px] uppercase tracking-[0.3em] text-white/50 pt-2">To Be Continued</p>
