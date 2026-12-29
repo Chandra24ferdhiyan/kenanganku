@@ -1,7 +1,7 @@
 {
   "cleanUrls": true,
   "rewrites": [
-    { "source": "/kenangan", "destination": "/kenangan.html" }
+    { "source": "/kenangan", "destination": "/index.html" }
   ],
   "headers": [
     {

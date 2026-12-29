@@ -5,13 +5,32 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
   <title>Chandra &amp; Reva &mdash; Kisah Perjalanan Kita</title>
 
-  <!-- Favicon -->
+  <!-- Favicon & PWA -->
   <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="assets/logo-crest.png">
+  <meta name="theme-color" content="#151312">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="C&R Memoir">
 
-  <!-- Google Fonts: Inter, Playfair Display, Bodoni Moda, Caveat, Cormorant Garamond -->
+  <!-- Open Graph / WhatsApp Link Preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Chandra &amp; Reva — Kisah Perjalanan Kita">
+  <meta property="og:description" content="Arsip digital pribadi Chandra &amp; Reva sejak 02 Oktober 2018: galeri kenangan, peta jejak langkah, voice note, dan Our Wrapped.">
+  <meta property="og:image" content="assets/wisuda semarang.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Chandra &amp; Reva — Kisah Perjalanan Kita">
+  <meta name="twitter:description" content="Arsip digital pribadi Chandra &amp; Reva sejak 02 Oktober 2018.">
+  <meta name="twitter:image" content="assets/wisuda semarang.webp">
+
+  <!-- html2canvas for Our Wrapped PNG Download -->
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" defer></script>
+
+  <!-- Google Fonts: Plus Jakarta Sans, Playfair Display, Cormorant Garamond -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Caveat:wght@400..700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <!-- Font Awesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -74,11 +93,11 @@
             }
           },
           fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
             serif: ['"Playfair Display"', 'Georgia', 'serif'],
-            bodoni: ['"Bodoni Moda"', '"Playfair Display"', 'serif'],
-            cormorant: ['"Cormorant Garamond"', 'serif'],
-            handwriting: ['"Caveat"', 'cursive']
+            bodoni: ['"Playfair Display"', 'Georgia', 'serif'],
+            cormorant: ['"Cormorant Garamond"', '"Playfair Display"', 'serif'],
+            handwriting: ['"Cormorant Garamond"', 'serif']
           }
         }
       }
@@ -89,6 +108,67 @@
 </head>
 <body class="text-surface-900 font-sans antialiased selection:bg-rosegold-200 selection:text-rosegold-700 min-h-screen relative overflow-x-hidden w-full">
 
+  <!-- Gold Scroll Progress Hairline -->
+  <div id="scroll-progress-bar" aria-hidden="true"></div>
+
+  <!-- Minimalist Champagne Custom Cursor (Desktop) -->
+  <div id="custom-cursor" aria-hidden="true"></div>
+  <div id="custom-cursor-ring" aria-hidden="true"></div>
+
+  <!-- ════════════════════════════════════════════════════════
+       KUNCI PRIVASI: PRIVATE ATELIER PIN VAULT
+       ════════════════════════════════════════════════════════ -->
+  <div id="lock-screen" role="dialog" aria-modal="true" aria-label="Kunci Privasi Digital Memoir">
+    <div class="lock-envelope px-7 py-9 text-center" id="lock-envelope-card">
+      <!-- Engraved Crest -->
+      <div class="flex justify-center mb-5">
+        <div class="lock-wax-seal" id="lock-wax-seal">
+          <img src="assets/logo-crest.png" alt="C&R" class="w-9 h-9 object-contain brightness-[2.6] contrast-[0.95] opacity-95">
+        </div>
+      </div>
+
+      <div class="relative z-10">
+        <p class="text-[9px] font-medium uppercase tracking-[0.34em] text-[#C8AE7D] mb-2">Private Archive &bull; Est. 2018</p>
+        <h2 class="font-serif text-3xl font-semibold text-[#F7F3EC] tracking-tight" id="lock-title">Chandra <span class="italic hero-amp-gold font-medium">&amp;</span> Reva</h2>
+        <p class="font-cormorant italic text-lg font-medium text-[#BFB5AA] mt-1.5 leading-snug max-w-[270px] mx-auto" id="lock-hint">Masukkan 6 digit tanggal spesial kita untuk membuka arsip ini.</p>
+
+        <!-- PIN Dots -->
+        <div class="flex items-center justify-center gap-3.5 my-6" id="pin-dots">
+          <span class="pin-dot"></span>
+          <span class="pin-dot"></span>
+          <span class="pin-dot"></span>
+          <span class="pin-dot"></span>
+          <span class="pin-dot"></span>
+          <span class="pin-dot"></span>
+        </div>
+
+        <p id="pin-error-msg" class="text-[11px] font-medium text-[#E08A78] min-h-[16px] mb-2.5 tracking-wide"></p>
+
+        <!-- Minimalist Obsidian Keypad -->
+        <div class="grid grid-cols-3 gap-2.5 max-w-[264px] mx-auto" id="pin-keypad">
+          <button type="button" class="pin-key" data-digit="1">1</button>
+          <button type="button" class="pin-key" data-digit="2">2</button>
+          <button type="button" class="pin-key" data-digit="3">3</button>
+          <button type="button" class="pin-key" data-digit="4">4</button>
+          <button type="button" class="pin-key" data-digit="5">5</button>
+          <button type="button" class="pin-key" data-digit="6">6</button>
+          <button type="button" class="pin-key" data-digit="7">7</button>
+          <button type="button" class="pin-key" data-digit="8">8</button>
+          <button type="button" class="pin-key" data-digit="9">9</button>
+          <button type="button" class="pin-key !font-sans !text-[11px] uppercase tracking-[0.2em] !text-[#9B9085]" id="pin-clear-btn" title="Hapus semua">CLR</button>
+          <button type="button" class="pin-key" data-digit="0">0</button>
+          <button type="button" class="pin-key !text-sm !text-[#A89E94]" id="pin-back-btn" title="Hapus satu"><i class="fa-solid fa-delete-left"></i></button>
+        </div>
+
+        <div class="mt-5 flex items-center justify-center">
+          <button type="button" id="lock-show-hint-btn" class="text-[10px] font-medium uppercase tracking-[0.26em] text-[#9E8F7E] hover:text-[#D8BF92] transition cursor-pointer">
+            Petunjuk PIN
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Gold & Rose-Gold Shimmer Flakes Canvas -->
   <canvas id="gold-flake-canvas"></canvas>
 
@@ -96,267 +176,254 @@
   <canvas id="ambient-canvas"></canvas>
 
   <!-- ════════════════════════════════════════════════════════
-       NAVIGATION (Understated Luxury)
+       NAVIGATION (Quiet-Luxury Editorial Bar)
        ════════════════════════════════════════════════════════ -->
-  <nav class="sticky top-0 z-40 bg-[#FAF6F0]/80 backdrop-blur-xl border-b border-[#EFE5DB]/80 transition-all">
-    <div class="max-w-6xl mx-auto px-3 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2">
+  <nav class="sticky top-0 z-40 luxury-nav transition-all">
+    <div class="max-w-6xl mx-auto px-4 sm:px-8 h-16 sm:h-[72px] flex items-center justify-between gap-4">
 
       <!-- Brand -->
-      <a href="#section-hero" class="flex items-center gap-2 sm:gap-3 group select-none shrink-0 min-h-[44px]">
+      <a href="#section-hero" class="flex items-center gap-3 group select-none shrink-0 min-h-[44px]">
         <div class="relative w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center shrink-0">
-          <img src="assets/logo-crest.png" alt="C&R Monogram" class="w-full h-full object-contain filter drop-shadow-[0_2px_5px_rgba(180,140,100,0.18)] group-hover:scale-105 transition-transform duration-300">
+          <img src="assets/logo-crest.png" alt="C&R Monogram" class="w-full h-full object-contain opacity-90 group-hover:opacity-100 transition-opacity duration-300">
         </div>
         <div class="shrink-0 text-left">
-          <div class="flex items-baseline text-xs sm:text-[14px] font-serif font-bold text-[#1F1D1B] tracking-tight leading-none group-hover:text-[#B25E4D] transition-colors whitespace-nowrap">
+          <div class="flex items-baseline text-[14px] sm:text-[16px] font-serif font-semibold text-[#171514] tracking-tight leading-none whitespace-nowrap">
             <span>Chandra</span>
-            <span class="text-[#B38E46] font-normal italic text-xs sm:text-[13px] mx-1 select-none">&amp;</span>
+            <span class="text-[#A88346] font-medium italic text-[14px] sm:text-[15px] mx-1.5 select-none">&amp;</span>
             <span>Reva</span>
           </div>
-          <span class="block text-[7px] sm:text-[8px] tracking-[0.22em] sm:tracking-[0.28em] uppercase text-[#8C827A] font-medium mt-0.5 whitespace-nowrap">Digital Memoir</span>
+          <span class="block text-[7.5px] sm:text-[8px] tracking-[0.32em] uppercase text-[#8C8278] font-medium mt-1 whitespace-nowrap">Archive &bull; MMXVIII</span>
         </div>
       </a>
 
       <!-- Nav Links (Desktop) -->
-      <div class="hidden md:flex items-center gap-8 text-[11px] font-medium uppercase tracking-[0.22em] text-[#6E645D]">
-        <a href="#section-hero" class="hover:text-[#1F1D1B] transition py-2 border-b-2 border-transparent hover:border-[#1F1D1B]">Beranda</a>
-        <a href="#section-gallery" class="hover:text-[#1F1D1B] transition py-2 border-b-2 border-transparent hover:border-[#1F1D1B]">Galeri</a>
-        <a href="#section-map" class="hover:text-[#1F1D1B] transition py-2 border-b-2 border-transparent hover:border-[#1F1D1B]">Peta Jejak</a>
+      <div class="hidden md:flex items-center gap-9 text-[10.5px] font-medium uppercase tracking-[0.26em]">
+        <a href="#section-hero" class="nav-link-editorial">Beranda</a>
+        <a href="#section-gallery" class="nav-link-editorial">Galeri</a>
+        <a href="#section-map" class="nav-link-editorial">Peta Jejak</a>
+        <a href="#section-bucket" class="nav-link-editorial">Impian</a>
       </div>
 
-      <!-- Action Buttons (Touch Friendly Target >= 44px hit-box) -->
-      <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
-        <button id="toggle-ambient-btn" title="Toggle partikel emas & ambience" class="w-9 h-9 sm:w-8 sm:h-8 rounded-xl hover:bg-white/80 active:bg-white text-[#8C827A] hover:text-[#1F1D1B] flex items-center justify-center transition text-xs sm:text-[11px] cursor-pointer">
+      <!-- Minimal Action Controls -->
+      <div class="flex items-center gap-1 shrink-0">
+        <button id="open-wrapped-nav-btn" title="Putar Our Wrapped" class="hidden sm:inline-flex items-center gap-2 px-3.5 h-8 mr-1 rounded-full bg-[#151312] text-[#E3CCA3] border border-[#B5925B]/30 hover:border-[#D8BF92] text-[10px] font-medium uppercase tracking-[0.22em] transition cursor-pointer">
+          <i class="fa-solid fa-play text-[8px]"></i>
+          <span>Wrapped</span>
+        </button>
+        <button id="toggle-ambient-btn" title="Toggle partikel" class="nav-icon-btn text-[11px]">
           <i class="fa-solid fa-wand-magic-sparkles"></i>
         </button>
-        <button id="open-music-modal-btn" title="Pengaturan musik" class="w-9 h-9 sm:w-8 sm:h-8 rounded-xl hover:bg-white/80 active:bg-white text-[#8C827A] hover:text-[#1F1D1B] flex items-center justify-center transition text-xs sm:text-[11px] cursor-pointer">
+        <button id="theme-toggle-btn" title="Mode Siang / Malam" class="nav-icon-btn text-[11px]">
+          <i id="theme-toggle-icon" class="fa-regular fa-moon"></i>
+        </button>
+        <button id="open-music-modal-btn" title="Soundtrack" class="nav-icon-btn text-[11px]">
           <i class="fa-solid fa-music"></i>
         </button>
-        <button id="open-config-btn" title="Personalisasi" class="w-9 h-9 sm:w-8 sm:h-8 rounded-xl hover:bg-white/80 active:bg-white text-[#8C827A] hover:text-[#1F1D1B] flex items-center justify-center transition text-xs sm:text-[11px] cursor-pointer">
+        <button id="open-config-btn" title="Personalisasi & PIN" class="nav-icon-btn text-[11px]">
           <i class="fa-solid fa-sliders"></i>
         </button>
-        <button id="open-export-btn" title="Backup data" class="w-9 h-9 sm:w-8 sm:h-8 rounded-xl hover:bg-white/80 active:bg-white text-[#8C827A] hover:text-[#1F1D1B] flex items-center justify-center transition text-xs sm:text-[11px] cursor-pointer">
-          <i class="fa-solid fa-cloud-arrow-down"></i>
+        <button id="open-export-btn" title="Unduh salinan data (.json)" class="nav-icon-btn text-[11px]">
+          <i class="fa-solid fa-download"></i>
+        </button>
+        <button id="relock-app-btn" title="Kunci kembali" class="nav-icon-btn text-[11px] hover:!text-[#9C5A49]">
+          <i class="fa-solid fa-lock"></i>
         </button>
       </div>
     </div>
   </nav>
 
-  <!-- Mobile Thumb-Reachable Floating Navigation Dock -->
-  <aside class="flex md:hidden fixed bottom-3 left-1/2 -translate-x-1/2 z-40 mobile-bottom-nav px-3 py-1.5 rounded-full items-center gap-1 sm:gap-2 shadow-xl select-none" aria-label="Navigasi Cepat">
-    <a href="#section-hero" class="px-2.5 py-1.5 rounded-full hover:bg-black/5 text-[#5C534D] hover:text-[#1F1D1B] text-[10px] font-semibold tracking-wider uppercase flex items-center gap-1.5 transition active:scale-95">
-      <i class="fa-solid fa-house text-xs text-[#B25E4D]"></i>
-      <span>Beranda</span>
+  <!-- Mobile Floating Navigation Dock (Obsidian Pill) -->
+  <aside class="flex md:hidden fixed bottom-3 left-1/2 -translate-x-1/2 z-40 mobile-bottom-nav px-2.5 py-1.5 rounded-full items-center gap-1 select-none" aria-label="Navigasi Cepat">
+    <a href="#section-hero" class="px-2.5 py-1.5 rounded-full hover:bg-white/10 text-[#EAE3D9]/80 hover:text-white text-[9.5px] font-medium tracking-[0.14em] uppercase flex items-center gap-1.5 transition">
+      <i class="fa-solid fa-house text-[10px] text-[#D8BF92]"></i>
+      <span>Home</span>
     </a>
-    <a href="#section-gallery" class="px-2.5 py-1.5 rounded-full hover:bg-black/5 text-[#5C534D] hover:text-[#1F1D1B] text-[10px] font-semibold tracking-wider uppercase flex items-center gap-1.5 transition active:scale-95">
-      <i class="fa-regular fa-image text-xs text-[#B25E4D]"></i>
+    <a href="#section-gallery" class="px-2.5 py-1.5 rounded-full hover:bg-white/10 text-[#EAE3D9]/80 hover:text-white text-[9.5px] font-medium tracking-[0.14em] uppercase flex items-center gap-1.5 transition">
+      <i class="fa-regular fa-image text-[10px] text-[#D8BF92]"></i>
       <span>Galeri</span>
     </a>
-    <a href="#section-map" class="px-2.5 py-1.5 rounded-full hover:bg-black/5 text-[#5C534D] hover:text-[#1F1D1B] text-[10px] font-semibold tracking-wider uppercase flex items-center gap-1.5 transition active:scale-95">
-      <i class="fa-solid fa-location-dot text-xs text-[#B25E4D]"></i>
+    <a href="#section-map" class="px-2.5 py-1.5 rounded-full hover:bg-white/10 text-[#EAE3D9]/80 hover:text-white text-[9.5px] font-medium tracking-[0.14em] uppercase flex items-center gap-1.5 transition">
+      <i class="fa-solid fa-location-dot text-[10px] text-[#D8BF92]"></i>
       <span>Peta</span>
     </a>
+    <a href="#section-bucket" class="px-2.5 py-1.5 rounded-full hover:bg-white/10 text-[#EAE3D9]/80 hover:text-white text-[9.5px] font-medium tracking-[0.14em] uppercase flex items-center gap-1.5 transition">
+      <i class="fa-solid fa-list-check text-[10px] text-[#D8BF92]"></i>
+      <span>Impian</span>
+    </a>
+    <button type="button" id="open-wrapped-mobile-btn" class="px-3 py-1.5 rounded-full bg-[#D8BF92] text-[#151312] text-[9.5px] font-bold tracking-[0.14em] uppercase flex items-center gap-1 transition active:scale-95 cursor-pointer">
+      <i class="fa-solid fa-play text-[8px]"></i>
+      <span>Story</span>
+    </button>
   </aside>
 
   <!-- ════════════════════════════════════════════════════════
-       HERO SECTION (Atmosfer Alam & The Masterpiece Capsule)
+       HERO SECTION (Editorial Typography & Architectural Monolith)
        ════════════════════════════════════════════════════════ -->
-  <header id="section-hero" class="relative pt-10 xs:pt-14 sm:pt-20 pb-8 sm:pb-12 px-3 sm:px-4 text-center overflow-hidden sm:overflow-visible">
+  <header id="section-hero" class="relative pt-14 xs:pt-16 sm:pt-24 pb-10 sm:pb-16 px-4 text-center">
 
-    <!-- Editorial Names -->
-    <div class="max-w-3xl mx-auto flex items-baseline justify-center flex-wrap mb-2 px-2">
-      <h1 class="font-serif text-3xl xs:text-4xl sm:text-6xl lg:text-[4.2rem] font-semibold tracking-tight text-[#1F1D1B] flex items-baseline justify-center flex-wrap leading-tight">
-        <span id="hero-partner-1">Chandra</span>
-        <span class="font-serif italic font-normal text-2xl xs:text-3xl sm:text-5xl lg:text-[3.6rem] text-[#C47C6C] mx-1.5 xs:mx-2 sm:mx-3 select-none">&amp;</span>
-        <span id="hero-partner-2">Reva</span>
+    <!-- Editorial Arch Cover Portrait (Gentle Crossfade) -->
+    <div class="hero-arch-frame" aria-hidden="true">
+      <div class="hero-arch-inner" id="hero-arch-slideshow">
+        <img src="assets/first date.webp" alt="First Date" class="hero-arch-img active">
+        <img src="assets/prau.webp" alt="Gunung Prau" class="hero-arch-img" loading="lazy">
+        <img src="assets/wisuda semarang.webp" alt="Wisuda" class="hero-arch-img" loading="lazy">
+      </div>
+    </div>
+
+    <!-- Top Editorial Eyebrow -->
+    <div class="mb-4 sm:mb-5">
+      <span class="eyebrow-rule" id="hero-years-eyebrow">Est. 02 &middot; X &middot; 2018</span>
+    </div>
+
+    <!-- On This Day Dynamic Banner -->
+    <div id="on-this-day-banner" class="hidden max-w-md mx-auto mb-5 px-2"></div>
+
+    <!-- Editorial Sculpted Names -->
+    <div class="max-w-4xl mx-auto flex items-baseline justify-center flex-wrap mb-4 px-2">
+      <h1 class="font-serif text-4xl xs:text-5xl sm:text-7xl lg:text-[5rem] font-semibold tracking-[-0.02em] flex items-baseline justify-center flex-wrap leading-[1.08]">
+        <span id="hero-partner-1" class="hero-name-sculpt">Chandra</span>
+        <span class="font-serif italic font-medium text-3xl xs:text-4xl sm:text-6xl lg:text-[4.4rem] hero-amp-gold mx-2.5 sm:mx-4 select-none">&amp;</span>
+        <span id="hero-partner-2" class="hero-name-sculpt">Reva</span>
       </h1>
     </div>
 
-    <!-- Quote -->
-    <p id="hero-quote" class="font-serif italic text-sm xs:text-base sm:text-xl text-[#3E3732] max-w-xl mx-auto mb-2 leading-relaxed px-4">
+    <!-- Editorial Quote -->
+    <p id="hero-quote" class="font-cormorant italic font-semibold text-xl xs:text-2xl sm:text-[1.65rem] text-[#352E29] max-w-xl mx-auto mb-3 leading-relaxed px-4">
       "Do you think I have forgotten about you?"
     </p>
 
     <!-- Song Hairline Citation -->
-    <div class="flex items-center justify-center gap-2 sm:gap-3 mb-8 sm:mb-9 px-4">
-      <span class="w-6 sm:w-12 h-px bg-[#D9BFB5]"></span>
-      <span class="text-[9px] sm:text-[10px] font-semibold tracking-[0.2em] sm:tracking-[0.25em] text-[#A86E61] uppercase truncate">THE 1975 &mdash; ABOUT YOU</span>
-      <span class="w-6 sm:w-12 h-px bg-[#D9BFB5]"></span>
+    <div class="flex items-center justify-center gap-3 mb-10 sm:mb-12 px-4">
+      <span class="w-8 sm:w-14 h-px bg-[#151312]/20"></span>
+      <span class="text-[10px] font-semibold tracking-[0.26em] text-[#7A6F65] uppercase">The 1975 &mdash; About You</span>
+      <span class="w-8 sm:w-14 h-px bg-[#151312]/20"></span>
     </div>
 
-    <!-- ════════════════════════════════════════════════════════
-         "THE MASTERPIECE" — DOUBLE-LAYERED GLASSMORPHIC CAPSULE
-         ════════════════════════════════════════════════════════ -->
-    <div class="relative max-w-2xl mx-auto z-20 px-1 sm:px-0">
+    <!-- Luxury Watch-Bezel Time Counter Monolith -->
+    <div class="relative max-w-2xl mx-auto z-20">
+      <div class="relative rounded-[2rem] sm:rounded-[2.4rem] capsule-outer p-2 sm:p-2.5">
+        <div class="rounded-[1.6rem] sm:rounded-[2rem] capsule-inner px-4 sm:px-10 pt-6 pb-5 sm:pt-8 sm:pb-6">
 
-      <!-- Golden Flake Sparkle Cluster (Left Shoulder) -->
-      <svg class="hidden xs:block absolute -left-6 sm:-left-16 -top-4 sm:-top-6 w-20 sm:w-36 h-24 sm:h-40 pointer-events-none select-none z-10" viewBox="0 0 120 140" fill="none">
-        <circle cx="20" cy="30" r="1.6" fill="#D4AF37" opacity="0.85" />
-        <circle cx="45" cy="18" r="2.4" fill="#E8C5BA" opacity="0.9" />
-        <circle cx="68" cy="32" r="1.2" fill="#F3E5AB" opacity="0.95" />
-        <circle cx="15" cy="65" r="2.8" fill="#D4AF37" opacity="0.8" />
-        <circle cx="38" cy="80" r="1.8" fill="#FAF0EA" opacity="0.95" />
-        <circle cx="62" cy="68" r="2.2" fill="#C58B7C" opacity="0.75" />
-        <circle cx="82" cy="82" r="1.4" fill="#D4AF37" opacity="0.85" />
-        <circle cx="25" cy="110" r="2.2" fill="#E6C587" opacity="0.8" />
-        <circle cx="52" cy="120" r="1.6" fill="#D4AF37" opacity="0.9" />
-        <polygon points="40,25 42,30 47,32 42,34 40,39 38,34 33,32 38,30" fill="#FFF2D6" opacity="0.85" />
-        <polygon points="25,75 26.5,78.5 30,80 26.5,81.5 25,85 23.5,81.5 20,80 23.5,78.5" fill="#E8C5BA" opacity="0.9" />
-      </svg>
-
-      <!-- Golden Flake Sparkle Cluster (Right Shoulder) -->
-      <svg class="hidden xs:block absolute -right-6 sm:-right-16 -bottom-4 sm:-bottom-6 w-20 sm:w-36 h-24 sm:h-40 pointer-events-none select-none z-10" viewBox="0 0 120 140" fill="none">
-        <circle cx="95" cy="35" r="1.8" fill="#D4AF37" opacity="0.85" />
-        <circle cx="75" cy="50" r="2.4" fill="#E8C5BA" opacity="0.8" />
-        <circle cx="105" cy="70" r="1.4" fill="#F3E5AB" opacity="0.95" />
-        <circle cx="85" cy="85" r="2.6" fill="#D4AF37" opacity="0.8" />
-        <circle cx="65" cy="75" r="1.6" fill="#FAF0EA" opacity="0.95" />
-        <circle cx="98" cy="110" r="2.2" fill="#C58B7C" opacity="0.75" />
-        <circle cx="72" cy="118" r="1.4" fill="#D4AF37" opacity="0.85" />
-        <polygon points="85,60 86.5,63.5 90,65 86.5,66.5 85,70 83.5,66.5 80,65 83.5,63.5" fill="#FFF2D6" opacity="0.85" />
-        <polygon points="98,95 99.5,98.5 103,100 99.5,101.5 98,105 96.5,101.5 93,100 96.5,98.5" fill="#E8C5BA" opacity="0.85" />
-      </svg>
-
-      <!-- Outer Capsule Layer -->
-      <div class="relative rounded-[2rem] sm:rounded-full capsule-outer p-1.5 xs:p-2 sm:p-3">
-
-        <!-- Floating Top Center Elegant Love Badge -->
-        <div class="absolute -top-3.5 sm:-top-4 left-1/2 -translate-x-1/2 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-gradient-to-b from-[#FFFDFB] to-[#FBF1EC] border border-[#E8C5BA] shadow-[0_4px_12px_rgba(178,94,77,0.14)] flex items-center justify-center text-[#B25E4D] text-xs z-30 ring-2 ring-white/90">
-          <i class="fa-solid fa-heart text-[10px] sm:text-[12px] text-[#B25E4D] drop-shadow-[0_1px_2px_rgba(178,94,77,0.2)]"></i>
-        </div>
-
-        <!-- Inner Capsule Layer -->
-        <div class="rounded-[1.7rem] sm:rounded-full capsule-inner px-2 xs:px-3 sm:px-8 md:px-10 py-3.5 sm:py-6 overflow-visible">
-
-          <!-- Counter Numerals with Gradient Lines & Precise Bullet Separators -->
-          <div class="flex items-center justify-between sm:justify-around text-center w-full">
+          <!-- Main Precision Counter Row -->
+          <div class="flex items-center justify-between sm:justify-around text-center w-full relative z-10">
 
             <!-- 1. HARI -->
             <div class="flex-1 min-w-0">
-              <span id="counter-days" class="block font-bodoni text-xl xs:text-2xl sm:text-4xl md:text-5xl font-medium text-[#1F1D1B] tracking-tight tabular-nums leading-tight">2.933</span>
-              <span class="block text-[8px] xs:text-[9px] sm:text-[11px] font-semibold tracking-[0.05em] xs:tracking-[0.1em] sm:tracking-[0.25em] text-[#8C827A] uppercase mt-0.5 sm:mt-1">HARI</span>
+              <span id="counter-days" class="timer-numeral block font-serif text-2xl xs:text-3xl sm:text-[2.9rem] font-semibold tracking-tight">2.933</span>
+              <span class="block text-[8.5px] sm:text-[10px] font-semibold tracking-[0.24em] text-[#7A6F65] uppercase mt-1.5">Hari</span>
             </div>
 
-            <!-- Separator 1 -->
-            <div class="flex-shrink-0 flex items-center justify-center px-0.5 xs:px-1 sm:px-2">
-              <div class="h-5 sm:h-9 w-px bg-gradient-to-b from-transparent via-[#E2BCB0]/70 to-transparent relative flex items-center justify-center">
-                <span class="w-1 h-1 sm:w-1.5 sm:h-1.5 rounded-full bg-[#C88A7C]"></span>
-              </div>
-            </div>
+            <div class="timer-divider mx-1 sm:mx-2"></div>
 
             <!-- 2. JAM -->
             <div class="flex-1 min-w-0">
-              <span id="counter-hours" class="block font-bodoni text-xl xs:text-2xl sm:text-4xl md:text-5xl font-medium text-[#1F1D1B] tracking-tight tabular-nums leading-tight">22</span>
-              <span class="block text-[8px] xs:text-[9px] sm:text-[11px] font-semibold tracking-[0.05em] xs:tracking-[0.1em] sm:tracking-[0.25em] text-[#8C827A] uppercase mt-0.5 sm:mt-1">JAM</span>
+              <span id="counter-hours" class="timer-numeral block font-serif text-2xl xs:text-3xl sm:text-[2.9rem] font-semibold tracking-tight">22</span>
+              <span class="block text-[8.5px] sm:text-[10px] font-semibold tracking-[0.24em] text-[#7A6F65] uppercase mt-1.5">Jam</span>
             </div>
 
-            <!-- Separator 2 -->
-            <div class="flex-shrink-0 flex items-center justify-center px-0.5 xs:px-1 sm:px-2">
-              <div class="h-5 sm:h-9 w-px bg-gradient-to-b from-transparent via-[#E2BCB0]/70 to-transparent relative flex items-center justify-center">
-                <span class="w-1 h-1 sm:w-1.5 sm:h-1.5 rounded-full bg-[#C88A7C]"></span>
-              </div>
-            </div>
+            <div class="timer-divider mx-1 sm:mx-2"></div>
 
             <!-- 3. MENIT -->
             <div class="flex-1 min-w-0">
-              <span id="counter-minutes" class="block font-bodoni text-xl xs:text-2xl sm:text-4xl md:text-5xl font-medium text-[#1F1D1B] tracking-tight tabular-nums leading-tight">14</span>
-              <span class="block text-[8px] xs:text-[9px] sm:text-[11px] font-semibold tracking-[0.05em] xs:tracking-[0.1em] sm:tracking-[0.25em] text-[#8C827A] uppercase mt-0.5 sm:mt-1">MENIT</span>
+              <span id="counter-minutes" class="timer-numeral block font-serif text-2xl xs:text-3xl sm:text-[2.9rem] font-semibold tracking-tight">14</span>
+              <span class="block text-[8.5px] sm:text-[10px] font-semibold tracking-[0.24em] text-[#7A6F65] uppercase mt-1.5">Menit</span>
             </div>
 
-            <!-- Separator 3 -->
-            <div class="flex-shrink-0 flex items-center justify-center px-0.5 xs:px-1 sm:px-2">
-              <div class="h-5 sm:h-9 w-px bg-gradient-to-b from-transparent via-[#E2BCB0]/70 to-transparent relative flex items-center justify-center">
-                <span class="w-1 h-1 sm:w-1.5 sm:h-1.5 rounded-full bg-[#C88A7C]"></span>
-              </div>
-            </div>
+            <div class="timer-divider mx-1 sm:mx-2"></div>
 
             <!-- 4. DETIK -->
             <div class="flex-1 min-w-0">
-              <span id="counter-seconds" class="block font-bodoni text-xl xs:text-2xl sm:text-4xl md:text-5xl font-medium text-[#B25E4D] tracking-tight tabular-nums leading-tight">13</span>
-              <span class="block text-[8px] xs:text-[9px] sm:text-[11px] font-semibold tracking-[0.05em] xs:tracking-[0.1em] sm:tracking-[0.25em] text-[#8C827A] uppercase mt-0.5 sm:mt-1">DETIK</span>
+              <span id="counter-seconds" class="timer-numeral-accent block font-serif text-2xl xs:text-3xl sm:text-[2.9rem] font-semibold tracking-tight">13</span>
+              <span class="block text-[8.5px] sm:text-[10px] font-semibold tracking-[0.24em] text-[#9A7437] uppercase mt-1.5">Detik</span>
             </div>
 
           </div>
+
+          <!-- Engraved Gold Years · Months · Days Footer (English, No Side Lines) -->
+          <div class="mt-4 pt-3.5 sm:mt-5 sm:pt-3.5 border-t border-[#A88346]/20 flex items-center justify-center relative z-10">
+            <p id="counter-years-summary" class="timer-years-gold font-sans text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.24em]">
+              8 Years, 2 Months, 27 Days
+            </p>
+          </div>
+
         </div>
+      </div>
+
+      <!-- Quiet-Luxury Action Row -->
+      <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
+        <button type="button" id="open-wrapped-hero-btn" class="min-h-[44px] px-6 py-2.5 rounded-full bg-[#151312] hover:bg-[#24201E] text-[#E3CCA3] border border-[#B5925B]/35 text-[11px] font-medium uppercase tracking-[0.22em] shadow-[0_14px_30px_-10px_rgba(21,19,18,0.45)] flex items-center gap-2.5 transition-all hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer">
+          <i class="fa-solid fa-play text-[9px] text-[#D8BF92]"></i>
+          <span>Our Wrapped</span>
+        </button>
+        <button type="button" id="random-memory-btn" class="min-h-[44px] px-5 py-2.5 rounded-full bg-[#FFFDF9]/85 hover:bg-[#FFFDF9] text-[#3E3732] border border-[#151312]/12 hover:border-[#B5925B]/50 text-[11px] font-medium uppercase tracking-[0.2em] flex items-center gap-2 transition-all hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer">
+          <i class="fa-solid fa-shuffle text-[10px] text-[#B5925B]"></i>
+          <span>Momen Acak</span>
+        </button>
       </div>
     </div>
   </header>
 
 
   <!-- ════════════════════════════════════════════════════════
-       FEATURED SONG BAR (Obsidian & Spun-Gold Luxury Player)
+       FEATURED SONG BAR (Obsidian & Brushed-Champagne Hi-Fi Deck)
        ════════════════════════════════════════════════════════ -->
-  <section class="max-w-2xl mx-auto px-3 sm:px-4 mb-14">
-    <div class="relative overflow-hidden rounded-2xl sm:rounded-3xl bg-gradient-to-br from-[#1C1D21] via-[#141517] to-[#0D0E10] p-3.5 sm:p-5 border border-[#D4AF37]/35 shadow-[0_18px_45px_-10px_rgba(0,0,0,0.6),0_0_24px_rgba(212,175,55,0.08),inset_0_1px_0_rgba(255,255,255,0.12)]">
+  <section class="max-w-2xl mx-auto px-4 mb-16 sm:mb-20">
+    <div class="hifi-deck relative overflow-hidden rounded-[1.75rem] p-4 sm:p-6">
 
-      <!-- Diagonal Glass Sheen Reflection -->
-      <div class="pointer-events-none absolute -inset-full bg-gradient-to-tr from-transparent via-white/[0.04] to-transparent rotate-12"></div>
+      <div class="relative flex flex-col md:flex-row items-center justify-between gap-5 z-10">
 
-      <div class="relative flex flex-col md:flex-row items-center justify-between gap-4 z-10">
+        <!-- Left: Vinyl & Metadata -->
+        <div class="flex items-center gap-4 sm:gap-5 w-full md:w-auto flex-1 min-w-0">
 
-        <!-- Left + Center: Vinyl & Track Details -->
-        <div class="flex items-center gap-3.5 sm:gap-5 w-full md:w-auto flex-1 min-w-0">
-
-          <!-- Gold Spun Vinyl Record -->
-          <div class="relative w-14 h-14 sm:w-20 sm:h-20 flex-shrink-0 cursor-pointer group" id="hero-vinyl-btn" title="Putar / Jeda">
-            <!-- Ambient Vinyl Glow -->
-            <div class="absolute inset-0 rounded-full bg-[#D4AF37]/15 blur-md group-hover:bg-[#D4AF37]/25 transition-all"></div>
-            <!-- The Vinyl Disc -->
-            <div id="hero-vinyl-disc" class="relative w-full h-full rounded-full overflow-hidden shadow-2xl spin-vinyl spin-vinyl-paused select-none">
+          <!-- Vinyl Disc -->
+          <div class="relative w-14 h-14 sm:w-[74px] sm:h-[74px] flex-shrink-0 cursor-pointer group" id="hero-vinyl-btn" title="Putar / Jeda">
+            <div id="hero-vinyl-disc" class="relative w-full h-full rounded-full overflow-hidden shadow-2xl ring-1 ring-[#D8BF92]/30 spin-vinyl spin-vinyl-paused select-none">
               <img src="assets/vinyl-gold.png" alt="Vinyl Record" class="w-full h-full object-contain pointer-events-none">
             </div>
           </div>
 
           <!-- Metadata & Scrubber -->
           <div class="min-w-0 flex-1">
-            <!-- Eyebrow Tag & Equalizer -->
-            <div class="flex items-center gap-2 mb-1">
-              <span class="inline-block text-[8.5px] sm:text-[10px] font-semibold tracking-[0.18em] uppercase text-[#D4AF37] border border-[#D4AF37]/45 px-2 py-0.5 rounded-md backdrop-blur-sm bg-[#D4AF37]/5">
-                SOUNDTRACK OF US
+            <div class="flex items-center gap-2.5 mb-1">
+              <span class="text-[9px] font-medium tracking-[0.28em] uppercase text-[#C8AE7D]">
+                Soundtrack
               </span>
-              <div id="hero-equalizer" class="flex items-end gap-[2px] h-3 ml-1">
-                <span class="sound-bar sound-bar-paused bg-[#D4AF37]"></span>
-                <span class="sound-bar sound-bar-paused bg-[#D4AF37]"></span>
-                <span class="sound-bar sound-bar-paused bg-[#D4AF37]"></span>
-                <span class="sound-bar sound-bar-paused bg-[#D4AF37]"></span>
-                <span class="sound-bar sound-bar-paused bg-[#D4AF37]"></span>
+              <div id="hero-equalizer" class="flex items-end gap-[2px] h-3">
+                <span class="sound-bar sound-bar-paused"></span>
+                <span class="sound-bar sound-bar-paused"></span>
+                <span class="sound-bar sound-bar-paused"></span>
+                <span class="sound-bar sound-bar-paused"></span>
+                <span class="sound-bar sound-bar-paused"></span>
               </div>
             </div>
 
-            <!-- Title & Artist -->
-            <h4 id="hero-song-title" class="font-serif text-lg sm:text-2xl text-white font-normal tracking-tight leading-snug truncate">About You</h4>
-            <p id="hero-song-artist" class="text-xs sm:text-[13px] text-[#E6C687] font-medium tracking-wide mt-0.5 truncate">The 1975</p>
+            <h4 id="hero-song-title" class="font-serif text-lg sm:text-2xl text-[#FAF6F0] font-semibold tracking-tight leading-snug truncate">About You</h4>
+            <p id="hero-song-artist" class="text-[11px] sm:text-xs text-[#A89E94] font-normal tracking-[0.08em] mt-0.5 truncate">The 1975</p>
 
-            <!-- Integrated Gold Scrubber (Generous touch target) -->
-            <div class="flex items-center gap-2 mt-2 w-full">
-              <span id="hero-current-time" class="text-[10px] text-[#D4AF37] font-mono tabular-nums w-8 text-left font-medium">0:00</span>
-              <div id="hero-seek-container" class="flex-1 h-2 sm:h-2.5 bg-[#25262B] rounded-full relative cursor-pointer overflow-hidden group/bar py-1">
-                <div id="hero-seek-bar" class="h-full bg-gradient-to-r from-[#BA8E4E] via-[#E2C58C] to-[#F5E5BE] rounded-full w-0 transition-all duration-150 shadow-[0_0_8px_rgba(212,175,55,0.6)]"></div>
+            <!-- Ultra-Thin Scrubber -->
+            <div class="flex items-center gap-2.5 mt-3 w-full">
+              <span id="hero-current-time" class="text-[10px] text-[#A89E94] font-mono tabular-nums w-8 text-left">0:00</span>
+              <div id="hero-seek-container" class="flex-1 h-1.5 bg-white/10 rounded-full relative cursor-pointer overflow-hidden">
+                <div id="hero-seek-bar" class="h-full bg-gradient-to-r from-[#B5925B] to-[#E8D5B0] rounded-full w-0 transition-all duration-150"></div>
               </div>
-              <span id="hero-duration" class="text-[10px] text-[#D4AF37] font-mono tabular-nums w-8 text-right font-medium">4:05</span>
+              <span id="hero-duration" class="text-[10px] text-[#A89E94] font-mono tabular-nums w-8 text-right">4:05</span>
             </div>
           </div>
         </div>
 
-        <!-- Right: PLAY Button, Soundtrack Settings, & Spotify Icon Button -->
-        <div class="flex items-center gap-2 sm:gap-2.5 w-full md:w-auto justify-end flex-shrink-0 pt-1 md:pt-0 border-t md:border-t-0 border-white/5">
-          <!-- Brushed Gold PLAY Button (Touch Target >= 44px) -->
-          <button id="hero-play-toggle-btn" class="flex-1 md:flex-initial min-h-[44px] px-5 sm:px-6 py-2.5 rounded-full bg-gradient-to-r from-[#BA8E4E] via-[#E4C78B] to-[#A87938] hover:from-[#C99C5B] hover:to-[#B68746] text-[#12110E] font-bold text-xs sm:text-[13px] tracking-wider uppercase transition-all duration-300 shadow-[0_3px_14px_rgba(186,142,78,0.35)] flex items-center justify-center gap-2 select-none hover:scale-[1.03] active:scale-[0.98] cursor-pointer">
-            <span id="hero-play-label" class="font-bold">PLAY</span>
-            <i id="hero-play-icon" class="fa-solid fa-play text-[10px]"></i>
+        <!-- Right Controls -->
+        <div class="flex items-center gap-2.5 w-full md:w-auto justify-end flex-shrink-0 pt-3 md:pt-0 border-t md:border-t-0 border-white/[0.07]">
+          <button id="hero-play-toggle-btn" class="hifi-btn-primary flex-1 md:flex-initial min-h-[42px] px-5 rounded-full font-semibold text-[11px] tracking-[0.2em] uppercase flex items-center justify-center gap-2 select-none cursor-pointer">
+            <span id="hero-play-label">PLAY</span>
+            <i id="hero-play-icon" class="fa-solid fa-play text-[9px]"></i>
           </button>
 
-          <!-- Circular Gold Soundtrack Settings Button (44x44px touch target) -->
-          <button id="hero-open-music-modal-btn" class="w-11 h-11 sm:w-10 sm:h-10 min-w-[44px] min-h-[44px] rounded-full bg-gradient-to-b from-[#E4C78B] to-[#A87938] p-[1.5px] flex items-center justify-center transition-all duration-300 hover:scale-105 active:scale-95 shadow-[0_2px_10px_rgba(186,142,78,0.25)] flex-shrink-0 group/cfg cursor-pointer" title="Pengaturan Soundtrack">
-            <div class="w-full h-full rounded-full bg-[#18191C] flex items-center justify-center hover:bg-[#121315] text-[#E4C78B] group-hover/cfg:text-white transition-colors">
-              <i class="fa-solid fa-sliders text-sm"></i>
-            </div>
+          <button id="hero-open-music-modal-btn" class="hifi-btn-ghost w-[42px] h-[42px] rounded-full flex items-center justify-center flex-shrink-0 cursor-pointer" title="Pengaturan Soundtrack">
+            <i class="fa-solid fa-sliders text-xs"></i>
           </button>
 
-          <!-- Circular Gold Spotify Button (44x44px touch target) -->
-          <button id="toggle-spotify-embed-btn" class="w-11 h-11 sm:w-10 sm:h-10 min-w-[44px] min-h-[44px] rounded-full bg-gradient-to-b from-[#E4C78B] to-[#A87938] p-[1.5px] flex items-center justify-center transition-all duration-300 hover:scale-105 active:scale-95 shadow-[0_2px_10px_rgba(186,142,78,0.25)] flex-shrink-0 cursor-pointer" title="Dengarkan di Spotify">
-            <div class="w-full h-full rounded-full bg-[#18191C] flex items-center justify-center hover:bg-[#121315] transition-colors">
-              <i class="fa-brands fa-spotify text-[#E4C78B] hover:text-[#1DB954] text-lg sm:text-base transition-colors"></i>
-            </div>
+          <button id="toggle-spotify-embed-btn" class="hifi-btn-ghost w-[42px] h-[42px] rounded-full flex items-center justify-center flex-shrink-0 cursor-pointer" title="Dengarkan di Spotify">
+            <i class="fa-brands fa-spotify text-sm"></i>
           </button>
         </div>
 
@@ -365,16 +432,16 @@
 
     <!-- Collapsible Spotify Embed -->
     <div id="spotify-embed-wrapper" class="hidden mt-3 transition-all">
-      <div class="p-3 bg-white/95 rounded-2xl border border-[#E8C5BA] shadow-xl backdrop-blur-xl">
-        <div class="flex items-center justify-between pb-2 mb-2 border-b border-surface-100 text-xs text-surface-600">
-          <span class="font-semibold flex items-center gap-1.5">
-            <i class="fa-brands fa-spotify text-[#1DB954] text-sm"></i> Spotify Player &mdash; About You
+      <div class="p-3 bg-[#FFFDF9]/95 rounded-2xl border border-[#151312]/10 shadow-xl backdrop-blur-xl">
+        <div class="flex items-center justify-between pb-2 mb-2 border-b border-[#151312]/8 text-xs text-[#5B534C]">
+          <span class="font-medium flex items-center gap-1.5">
+            <i class="fa-brands fa-spotify text-[#1DB954] text-sm"></i> Spotify &mdash; About You
           </span>
           <div class="flex items-center gap-2">
-            <a href="https://open.spotify.com/track/1fDFHXcykq4iw8Gg7s5hG9" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-full bg-surface-100 text-surface-600 hover:bg-surface-200 text-[10px] font-semibold transition flex items-center gap-1">
-              <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i> Buka di Spotify
+            <a href="https://open.spotify.com/track/1fDFHXcykq4iw8Gg7s5hG9" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-full bg-[#F6F2EB] text-[#4B433C] hover:bg-[#EAE3D9] text-[10px] font-medium transition flex items-center gap-1">
+              <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i> Buka
             </a>
-            <button id="close-spotify-btn" class="min-w-[36px] min-h-[36px] flex items-center justify-center text-surface-400 hover:text-surface-700 p-1 cursor-pointer">
+            <button id="close-spotify-btn" class="min-w-[34px] min-h-[34px] flex items-center justify-center text-[#8C8278] hover:text-[#151312] cursor-pointer">
               <i class="fa-solid fa-xmark text-sm"></i>
             </button>
           </div>
@@ -384,108 +451,138 @@
     </div>
   </section>
 
+  <div class="editorial-divider"></div>
+
 
   <!-- ════════════════════════════════════════════════════════
        GALLERY SECTION
        ════════════════════════════════════════════════════════ -->
-  <section id="section-gallery" class="max-w-6xl mx-auto px-3 sm:px-6 py-10 sm:py-14">
-    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+  <section id="section-gallery" class="reveal-section max-w-6xl mx-auto px-4 sm:px-8 py-16 sm:py-24">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
       <div>
-        <div class="flex items-center gap-1.5 text-accent-600 font-semibold text-[11px] mb-1 uppercase tracking-widest">
-          <i class="fa-regular fa-image text-xs"></i>
-          <span>Galeri Kenangan</span>
+        <div class="flex items-center gap-2.5 text-[#B5925B] font-medium text-[10px] mb-2.5 uppercase tracking-[0.3em]">
+          <span class="w-5 h-px bg-[#B5925B]"></span>
+          <span>Chapter I &mdash; Archive</span>
         </div>
-        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-surface-900 tracking-tight">
+        <h2 class="font-serif text-3xl sm:text-4xl lg:text-[2.6rem] font-semibold text-[#151312] tracking-[-0.02em] leading-tight">
           Setiap Momen Mengukir Makna
         </h2>
-        <p class="text-surface-500 text-xs sm:text-sm mt-1 max-w-lg leading-relaxed">
-          Klik panah untuk menelusuri foto, atau "Buka Catatan" untuk membaca surat rahasia di balik kartu.
+        <p class="font-cormorant italic font-medium text-lg sm:text-xl text-[#4D453E] mt-2 max-w-lg leading-relaxed">
+          Telusuri setiap potret atau balik kartu untuk membaca catatan pribadi dan voice note di baliknya.
         </p>
       </div>
 
-      <button id="open-add-memory-btn" class="min-h-[44px] px-4 py-2.5 rounded-xl bg-surface-900 hover:bg-surface-800 text-white font-medium text-xs tracking-wider uppercase transition shadow-sm flex items-center justify-center gap-2 self-start md:self-auto cursor-pointer active:scale-98">
-        <i class="fa-solid fa-plus text-xs"></i>
+      <button id="open-add-memory-btn" class="min-h-[44px] px-5 py-2.5 rounded-full bg-[#151312] hover:bg-[#262220] text-[#F6F2EB] font-medium text-[11px] tracking-[0.2em] uppercase transition-all shadow-[0_10px_25px_-8px_rgba(21,19,18,0.4)] hover:-translate-y-0.5 flex items-center justify-center gap-2 self-start md:self-auto cursor-pointer">
+        <i class="fa-solid fa-plus text-[10px] text-[#D8BF92]"></i>
         <span>Tambah Momen</span>
       </button>
     </div>
 
-    <!-- Category Filters (Mobile swipe friendly with 44px hit-box) -->
-    <div class="flex items-center gap-2 overflow-x-auto pb-3 mb-6 no-scrollbar touch-pan-x">
-      <button class="filter-btn active min-h-[44px] px-4 py-2 rounded-xl text-xs font-semibold uppercase tracking-wider transition bg-surface-900 text-white flex items-center justify-center shrink-0 cursor-pointer" data-category="all">
-        Semua (<span id="count-all">0</span>)
-      </button>
-      <button class="filter-btn min-h-[44px] px-4 py-2 rounded-xl text-xs font-semibold uppercase tracking-wider transition bg-white text-surface-600 hover:bg-surface-100 border border-surface-200 flex items-center justify-center shrink-0 cursor-pointer" data-category="first-date">
-        <i class="fa-solid fa-heart text-accent-400 mr-1.5 text-xs"></i> First Date
-      </button>
-      <button class="filter-btn min-h-[44px] px-4 py-2 rounded-xl text-xs font-semibold uppercase tracking-wider transition bg-white text-surface-600 hover:bg-surface-100 border border-surface-200 flex items-center justify-center shrink-0 cursor-pointer" data-category="perjalanan">
-        <i class="fa-solid fa-compass text-accent-400 mr-1.5 text-xs"></i> Perjalanan
-      </button>
-      <button class="filter-btn min-h-[44px] px-4 py-2 rounded-xl text-xs font-semibold uppercase tracking-wider transition bg-white text-surface-600 hover:bg-surface-100 border border-surface-200 flex items-center justify-center shrink-0 cursor-pointer" data-category="momen-manis">
-        <i class="fa-solid fa-star text-accent-400 mr-1.5 text-xs"></i> Momen Manis
-      </button>
+    <!-- Category Filters & View Mode Switcher -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 mb-8 border-b border-[#151312]/[0.08]">
+      <div class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar touch-pan-x">
+        <button class="filter-btn active min-h-[38px] px-4 py-1.5 rounded-full text-[11px] font-medium uppercase tracking-[0.16em] transition bg-[#151312] text-[#F6F2EB] flex items-center justify-center shrink-0 cursor-pointer" data-category="all">
+          Semua (<span id="count-all">0</span>)
+        </button>
+        <button class="filter-btn min-h-[38px] px-4 py-1.5 rounded-full text-[11px] font-medium uppercase tracking-[0.16em] transition bg-[#FFFDF9]/80 text-[#5B534C] hover:text-[#151312] border border-[#151312]/10 hover:border-[#B5925B]/50 flex items-center justify-center shrink-0 cursor-pointer" data-category="first-date">
+          First Date
+        </button>
+        <button class="filter-btn min-h-[38px] px-4 py-1.5 rounded-full text-[11px] font-medium uppercase tracking-[0.16em] transition bg-[#FFFDF9]/80 text-[#5B534C] hover:text-[#151312] border border-[#151312]/10 hover:border-[#B5925B]/50 flex items-center justify-center shrink-0 cursor-pointer" data-category="perjalanan">
+          Perjalanan
+        </button>
+        <button class="filter-btn min-h-[38px] px-4 py-1.5 rounded-full text-[11px] font-medium uppercase tracking-[0.16em] transition bg-[#FFFDF9]/80 text-[#5B534C] hover:text-[#151312] border border-[#151312]/10 hover:border-[#B5925B]/50 flex items-center justify-center shrink-0 cursor-pointer" data-category="momen-manis">
+          Momen Manis
+        </button>
+      </div>
+
+      <!-- Gallery View Mode Toggle: Grid | Timeline | Scrapbook -->
+      <div class="inline-flex items-center gap-1 p-1 rounded-full bg-[#FFFDF9]/85 border border-[#151312]/10 self-start sm:self-auto shrink-0" role="group" aria-label="Mode Tampilan Galeri">
+        <button type="button" class="view-mode-btn active min-h-[34px] px-3.5 rounded-full text-[10.5px] font-medium uppercase tracking-[0.14em] border border-transparent flex items-center gap-1.5 transition cursor-pointer" data-mode="grid" title="Grid Rapi">
+          <i class="fa-solid fa-grip text-[10px]"></i><span class="hidden xs:inline">Grid</span>
+        </button>
+        <button type="button" class="view-mode-btn min-h-[34px] px-3.5 rounded-full text-[10.5px] font-medium uppercase tracking-[0.14em] border border-transparent hover:bg-[#151312]/5 flex items-center gap-1.5 transition cursor-pointer" data-mode="timeline" title="Timeline Vertikal">
+          <i class="fa-solid fa-timeline text-[10px]"></i><span class="hidden xs:inline">Timeline</span>
+        </button>
+        <button type="button" class="view-mode-btn min-h-[34px] px-3.5 rounded-full text-[10.5px] font-medium uppercase tracking-[0.14em] border border-transparent hover:bg-[#151312]/5 flex items-center gap-1.5 transition cursor-pointer" data-mode="scrapbook" title="Scrapbook Polaroid">
+          <i class="fa-solid fa-note-sticky text-[10px]"></i><span class="hidden xs:inline">Album</span>
+        </button>
+      </div>
     </div>
 
-    <!-- Card Grid (Responsive multi-column) -->
-    <div id="polaroid-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+    <!-- Card Grid -->
+    <div id="polaroid-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
       <!-- Injected by JavaScript -->
     </div>
 
     <!-- Empty State -->
-    <div id="gallery-empty-state" class="hidden text-center py-16 bg-white rounded-2xl border border-surface-200">
-      <div class="w-12 h-12 mx-auto rounded-xl bg-surface-100 text-surface-400 flex items-center justify-center text-lg mb-3">
+    <div id="gallery-empty-state" class="hidden text-center py-20 bg-[#FFFDF9]/80 rounded-3xl border border-[#151312]/10">
+      <div class="w-12 h-12 mx-auto rounded-full bg-[#F6F2EB] text-[#8C8278] flex items-center justify-center text-base mb-3 border border-[#151312]/10">
         <i class="fa-regular fa-image"></i>
       </div>
-      <p class="font-semibold text-surface-900 text-sm">Belum ada momen di kategori ini</p>
-      <p class="text-xs text-surface-400 mt-1">Abadikan kenangan manismu sekarang.</p>
+      <p class="font-bodoni text-lg text-[#151312]">Belum ada momen di kategori ini</p>
+      <p class="text-xs text-[#8C8278] mt-1">Tambahkan momen pertama untuk memulai bab ini.</p>
     </div>
   </section>
+
+  <div class="editorial-divider"></div>
 
 
   <!-- ════════════════════════════════════════════════════════
        MAP SECTION
        ════════════════════════════════════════════════════════ -->
-  <section id="section-map" class="max-w-6xl mx-auto px-3 sm:px-6 py-10 sm:py-14">
-    <div class="text-center max-w-xl mx-auto mb-6 sm:mb-8 px-2">
-      <div class="inline-flex items-center gap-1.5 text-accent-600 font-semibold text-[11px] uppercase tracking-widest mb-1.5">
-        <i class="fa-solid fa-location-dot text-xs"></i>
-        <span>Peta Jejak Langkah</span>
+  <section id="section-map" class="reveal-section max-w-6xl mx-auto px-4 sm:px-8 py-16 sm:py-24">
+    <div class="text-center max-w-2xl mx-auto mb-10 px-2">
+      <div class="mb-2.5">
+        <span class="eyebrow-rule">Chapter II &mdash; Atlas</span>
       </div>
-      <h2 class="font-serif text-2xl sm:text-3xl font-bold text-surface-900 tracking-tight">
-        Lokasi Bersejarah Perjalanan Kita
+      <h2 class="font-serif text-3xl sm:text-4xl lg:text-[2.6rem] font-semibold text-[#151312] tracking-[-0.02em]">
+        Peta Jejak Perjalanan
       </h2>
-      <p class="text-surface-500 text-xs sm:text-sm mt-1.5 leading-relaxed">
-        Klik daftar lokasi atau pilih pin di peta untuk melihat detailnya.
+      <p class="font-cormorant italic font-medium text-lg sm:text-xl text-[#4D453E] mt-2 leading-relaxed">
+        Setiap titik koordinat yang pernah kita singgahi, terhubung secara kronologis dari masa ke masa.
       </p>
+
+      <!-- Route Statistics Pill -->
+      <div class="mt-5 inline-flex flex-wrap items-center justify-center gap-3 map-stats-pill px-5 py-2 rounded-full">
+        <span class="text-[11px] font-medium tracking-[0.04em] text-[#3E3732] flex items-center gap-2">
+          <i class="fa-solid fa-route text-[#B5925B] text-xs"></i>
+          <span id="map-route-stats">Menghitung jejak perjalanan...</span>
+        </span>
+        <span class="text-[#151312]/20">|</span>
+        <button type="button" id="toggle-route-line-btn" class="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#9C5A49] hover:text-[#151312] transition cursor-pointer">
+          Rute: ON
+        </button>
+      </div>
     </div>
 
-    <!-- Map & Places Split (Stack vertically on mobile, 4/8 cols on desktop) -->
-    <div class="bg-white rounded-2xl p-3 sm:p-5 shadow-lg shadow-surface-200/30 border border-surface-200 grid grid-cols-1 lg:grid-cols-12 gap-4">
+    <!-- Architectural Framed Map Split -->
+    <div class="bg-[#FFFDF9]/90 backdrop-blur-md rounded-[2rem] p-3.5 sm:p-5 shadow-[0_24px_60px_-24px_rgba(21,19,18,0.14)] border border-[#151312]/10 grid grid-cols-1 lg:grid-cols-12 gap-5">
 
       <!-- Places Sidebar (4 cols) -->
-      <div class="lg:col-span-4 flex flex-col h-[340px] sm:h-[420px] lg:h-[560px]">
-        <div class="flex items-center justify-between pb-3 border-b border-surface-100">
+      <div class="lg:col-span-4 flex flex-col h-[350px] sm:h-[430px] lg:h-[560px]">
+        <div class="flex items-center justify-between pb-3.5 border-b border-[#151312]/[0.08]">
           <div class="flex items-center gap-2">
-            <span class="w-2 h-2 rounded-full bg-accent-500"></span>
-            <span class="font-semibold text-sm text-surface-900">Tempat Tersimpan</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-[#B5925B]"></span>
+            <span class="font-medium text-xs uppercase tracking-[0.2em] text-[#151312]">Destinasi</span>
           </div>
-          <span id="places-count-badge" class="text-[11px] px-2.5 py-1 rounded-md bg-surface-100 text-surface-600 font-semibold">
+          <span id="places-count-badge" class="text-[10px] px-2.5 py-1 rounded-full bg-[#F6F2EB] text-[#5B534C] font-medium border border-[#151312]/8">
             0 Lokasi
           </span>
         </div>
 
         <!-- Search -->
-        <div class="mt-3 mb-2">
+        <div class="mt-3.5 mb-2.5">
           <form id="map-search-form" class="relative flex items-center">
-            <input type="text" id="map-search-input" placeholder="Cari kota / tempat..." class="w-full pl-8 pr-16 py-2.5 rounded-xl border border-surface-200 text-xs sm:text-sm bg-surface-50">
-            <i class="fa-solid fa-magnifying-glass absolute left-3 text-surface-400 text-xs"></i>
-            <button type="submit" id="map-search-btn" class="absolute right-1 px-3 py-1.5 rounded-lg bg-surface-900 hover:bg-surface-800 text-white text-xs font-semibold transition cursor-pointer">
+            <input type="text" id="map-search-input" placeholder="Cari kota atau tempat..." class="w-full pl-9 pr-16 py-2.5 rounded-full border border-[#151312]/12 text-xs bg-[#F6F2EB]/70">
+            <i class="fa-solid fa-magnifying-glass absolute left-3.5 text-[#8C8278] text-[11px]"></i>
+            <button type="submit" id="map-search-btn" class="absolute right-1.5 px-3.5 py-1.5 rounded-full bg-[#151312] hover:bg-[#2A2623] text-[#F6F2EB] text-[10px] font-medium uppercase tracking-wider transition cursor-pointer">
               Cari
             </button>
           </form>
         </div>
 
-        <p class="text-[10px] text-surface-400 mb-2 leading-relaxed">
-          Klik nama lokasi untuk detail satelit, atau klik titik peta untuk momen baru.
+        <p class="text-[10px] text-[#8C8278] mb-3 leading-relaxed">
+          Pilih destinasi untuk melihat tampilan satelit, atau klik titik peta untuk mencatat momen baru.
         </p>
 
         <!-- Places List -->
@@ -495,18 +592,143 @@
       </div>
 
       <!-- Map Container (8 cols) -->
-      <div class="lg:col-span-8 h-[340px] sm:h-[420px] lg:h-[560px] rounded-xl overflow-hidden relative border border-surface-200 z-0 isolate">
+      <div class="lg:col-span-8 h-[350px] sm:h-[430px] lg:h-[560px] rounded-[1.35rem] overflow-hidden relative border border-[#151312]/10 z-0 isolate">
         <div id="journey-map" class="w-full h-full"></div>
       </div>
     </div>
   </section>
 
+  <div class="editorial-divider"></div>
 
-  <!-- Audio Elements -->
-  <audio id="romantic-audio" preload="auto" playsinline webkit-playsinline></audio>
-  <div id="yt-player-host" class="fixed -bottom-96 -left-96 pointer-events-none opacity-0 w-1 h-1 overflow-hidden">
-    <div id="youtube-player"></div>
+
+  <!-- ════════════════════════════════════════════════════════
+       BUCKET LIST / RENCANA MASA DEPAN
+       ════════════════════════════════════════════════════════ -->
+  <section id="section-bucket" class="reveal-section max-w-5xl mx-auto px-4 sm:px-8 py-16 sm:py-24">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+      <div>
+        <div class="flex items-center gap-2.5 text-[#B5925B] font-medium text-[10px] mb-2.5 uppercase tracking-[0.3em]">
+          <span class="w-5 h-px bg-[#B5925B]"></span>
+          <span>Chapter III &mdash; Horizon</span>
+        </div>
+        <h2 class="font-serif text-3xl sm:text-4xl lg:text-[2.6rem] font-semibold text-[#151312] tracking-[-0.02em]">
+          Rencana &amp; Impian Kita
+        </h2>
+        <p class="font-cormorant italic font-medium text-lg sm:text-xl text-[#4D453E] mt-2 max-w-lg leading-relaxed">
+          Hal-hal indah yang ingin kita wujudkan bersama di masa depan.
+        </p>
+      </div>
+
+      <div class="bg-[#FFFDF9]/90 border border-[#151312]/10 rounded-full px-5 py-2.5 flex items-center gap-4 shadow-sm self-start md:self-auto">
+        <div class="text-right">
+          <p class="text-[9px] font-medium uppercase tracking-[0.22em] text-[#8C8278]">Progres</p>
+          <p class="text-xs font-medium text-[#151312]" id="bucket-progress-label">0 / 0 Tercapai</p>
+        </div>
+        <div class="w-24 h-1.5 bg-[#151312]/10 rounded-full overflow-hidden">
+          <div id="bucket-progress-bar" class="h-full bg-gradient-to-r from-[#151312] to-[#B5925B] rounded-full transition-all duration-500" style="width:0%"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-[#FFFDF9]/90 backdrop-blur-md rounded-[2rem] border border-[#151312]/10 p-5 sm:p-7 shadow-[0_20px_50px_-22px_rgba(21,19,18,0.12)]">
+      <!-- Quick Add Form -->
+      <form id="bucket-add-form" class="flex flex-col sm:flex-row gap-2.5 mb-6 pb-6 border-b border-[#151312]/[0.08]">
+        <input type="text" id="bucket-input-title" required placeholder="Tulis rencana atau tempat impian baru..." class="flex-1 px-4 py-2.5 rounded-full border border-[#151312]/12 text-xs sm:text-sm bg-[#F6F2EB]/60">
+        <select id="bucket-input-category" class="px-4 py-2.5 rounded-full border border-[#151312]/12 text-xs sm:text-sm bg-[#F6F2EB]/60 sm:w-40">
+          <option value="Travel">Travel</option>
+          <option value="Pengalaman">Pengalaman</option>
+          <option value="Milestone">Milestone</option>
+          <option value="Kuliner">Kuliner</option>
+        </select>
+        <button type="submit" class="min-h-[44px] px-6 py-2.5 rounded-full bg-[#151312] hover:bg-[#262220] text-[#F6F2EB] text-[11px] font-medium uppercase tracking-[0.2em] transition flex items-center justify-center gap-2 cursor-pointer shrink-0">
+          <i class="fa-solid fa-plus text-[10px] text-[#D8BF92]"></i> Tambah
+        </button>
+      </form>
+
+      <!-- Bucket List Items -->
+      <div id="bucket-list-container" class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+        <!-- Populated by features.js -->
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ════════════════════════════════════════════════════════
+       FLOATING MINI MUSIC PLAYER + SYNCED LYRICS (Obsidian Pill)
+       ════════════════════════════════════════════════════════ -->
+  <aside id="mini-player" class="mini-hidden text-white" aria-label="Mini Player">
+    <div class="flex items-center gap-2.5">
+      <div class="w-10 h-10 rounded-full overflow-hidden shrink-0 ring-1 ring-[#D8BF92]/40 cursor-pointer" id="mini-vinyl-btn" title="Putar / Jeda">
+        <img src="assets/vinyl-gold.png" alt="Vinyl" id="mini-vinyl-disc" class="w-full h-full object-contain spin-vinyl spin-vinyl-paused">
+      </div>
+      <div class="min-w-0 flex-1 pr-1">
+        <p id="mini-song-title" class="text-[11px] font-medium text-[#FAF6F0] truncate tracking-wide">About You</p>
+        <p id="mini-lyric-line" class="font-cormorant italic text-[12px] text-[#D8BF92] truncate leading-tight">"Do you think I have forgotten?"</p>
+        <div class="w-full h-[2px] bg-white/15 rounded-full overflow-hidden mt-1">
+          <div id="mini-progress-bar" class="h-full bg-[#D8BF92] w-0 transition-all duration-200"></div>
+        </div>
+      </div>
+      <div class="flex items-center gap-1 shrink-0">
+        <button type="button" id="mini-play-btn" class="w-8 h-8 rounded-full bg-[#D8BF92] text-[#151312] flex items-center justify-center text-[10px] hover:brightness-110 transition cursor-pointer" aria-label="Putar atau jeda">
+          <i id="mini-play-icon" class="fa-solid fa-play"></i>
+        </button>
+        <button type="button" id="mini-top-btn" class="w-7 h-7 rounded-full hover:bg-white/10 text-white/60 hover:text-white flex items-center justify-center text-[10px] transition cursor-pointer" title="Kembali ke atas">
+          <i class="fa-solid fa-arrow-up"></i>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+
+  <!-- ════════════════════════════════════════════════════════
+       OUR WRAPPED MODAL (IG STORY STYLE REPLAY)
+       ════════════════════════════════════════════════════════ -->
+  <div id="wrapped-modal" class="hidden" role="dialog" aria-modal="true" aria-label="Our Wrapped Story Replay">
+    <div class="wrapped-card bg-gradient-to-br from-[#1C1615] via-[#2C1E1B] to-[#121010] text-white" id="wrapped-card">
+      <!-- Progress Bars -->
+      <div id="wrapped-progress-bars" class="absolute top-3 left-3 right-3 z-30 flex items-center gap-1.5"></div>
+
+      <!-- Header -->
+      <div class="relative z-30 flex items-center justify-between px-4 pt-7 pb-2">
+        <div class="flex items-center gap-2">
+          <img src="assets/logo-crest.png" alt="C&R" class="w-6 h-6 object-contain brightness-[2.5]">
+          <span class="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#E6C687]" id="wrapped-header-label">Our Wrapped</span>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button type="button" id="wrapped-pause-btn" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-xs transition cursor-pointer" title="Jeda / Lanjut">
+            <i id="wrapped-pause-icon" class="fa-solid fa-pause"></i>
+          </button>
+          <button type="button" id="close-wrapped-btn" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-sm transition cursor-pointer" aria-label="Tutup Wrapped">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Slide Content -->
+      <div id="wrapped-slide-body" class="relative z-20 flex-1 flex flex-col justify-center px-6 py-4 text-center overflow-hidden"></div>
+
+      <!-- Tap Zones -->
+      <div class="absolute inset-y-16 left-0 w-1/3 z-25 cursor-pointer" id="wrapped-tap-prev" title="Slide sebelumnya"></div>
+      <div class="absolute inset-y-16 right-0 w-1/3 z-25 cursor-pointer" id="wrapped-tap-next" title="Slide selanjutnya"></div>
+
+      <!-- Footer -->
+      <div class="relative z-30 px-5 pb-5 pt-2 flex items-center justify-between text-[10px] text-white/60">
+        <span id="wrapped-slide-counter">1 / 6</span>
+        <div class="flex items-center gap-2">
+          <button type="button" id="wrapped-save-png-btn" class="px-3 py-1.5 rounded-full bg-[#D8BF92] hover:brightness-110 text-[#151312] font-semibold uppercase tracking-wider text-[10px] transition cursor-pointer">
+            <i class="fa-solid fa-download mr-1"></i> Simpan PNG
+          </button>
+          <button type="button" id="wrapped-replay-btn" class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white font-semibold uppercase tracking-wider text-[10px] transition cursor-pointer">
+            <i class="fa-solid fa-rotate-right mr-1"></i> Ulang
+          </button>
+        </div>
+      </div>
+    </div>
   </div>
+
+
+  <!-- Audio Element -->
+  <audio id="romantic-audio" preload="auto" playsinline webkit-playsinline></audio>
 
 
   <!-- ════════════════════════════════════════════════════════
@@ -533,10 +755,10 @@
       </div>
 
       <!-- Details & Thumbnails -->
-      <div class="text-center mt-3 text-white max-w-2xl w-full px-2">
-        <span id="lightbox-counter" class="text-[10px] font-medium bg-white/15 px-2.5 py-0.5 rounded-md text-white/80">Foto 1 dari 1</span>
-        <h4 id="lightbox-title" class="font-serif text-base sm:text-lg font-bold mt-1.5 truncate"></h4>
-        <p id="lightbox-caption" class="font-handwriting text-lg sm:text-xl text-accent-300 mt-0.5 line-clamp-2"></p>
+      <div class="text-center mt-4 text-white max-w-2xl w-full px-2">
+        <span id="lightbox-counter" class="text-[10px] font-medium tracking-[0.2em] uppercase bg-white/10 border border-white/15 px-3 py-1 rounded-full text-[#D8BF92]">Foto 1 dari 1</span>
+        <h4 id="lightbox-title" class="font-bodoni text-xl sm:text-2xl font-normal mt-2.5 truncate text-[#FAF6F0]"></h4>
+        <p id="lightbox-caption" class="font-cormorant italic text-lg sm:text-xl text-[#D8BF92]/90 mt-1 line-clamp-2"></p>
 
         <div id="lightbox-thumbnails" class="flex items-center justify-center gap-1.5 mt-3 overflow-x-auto py-1 max-w-full no-scrollbar">
           <!-- Populated by JS -->
@@ -556,9 +778,9 @@
       </button>
 
       <div class="flex items-center gap-1.5 text-accent-600 font-semibold text-[11px] tracking-wider uppercase mb-0.5">
-        <i class="fa-solid fa-camera text-xs"></i> Abadikan Momen Baru
+        <i class="fa-solid fa-camera text-xs"></i> <span id="add-modal-eyebrow">Abadikan Momen Baru</span>
       </div>
-      <h3 class="font-serif text-xl font-bold text-surface-900 mb-4">Tambah Kenangan</h3>
+      <h3 class="font-serif text-xl font-bold text-surface-900 mb-4" id="add-modal-heading">Tambah Kenangan</h3>
 
       <form id="add-memory-form" class="space-y-3.5">
         <div>
@@ -623,11 +845,34 @@
           <textarea id="input-note" rows="3" required placeholder="Ceritakan detail rasa atau isi hatimu..." class="w-full px-3.5 py-2.5 rounded-xl border border-surface-200 text-sm bg-surface-50"></textarea>
         </div>
 
+        <!-- Voice Note Recorder / Uploader -->
+        <div class="p-3 rounded-xl bg-[#FAF6F0] border border-[#E8C5BA]/80">
+          <div class="flex items-center justify-between mb-1.5">
+            <label class="text-[11px] font-semibold text-surface-700 uppercase tracking-wider flex items-center gap-1.5">
+              <i class="fa-solid fa-microphone text-[#B25E4D]"></i> Voice Note (Opsional)
+            </label>
+            <span id="vn-status-label" class="text-[10px] text-surface-500">Belum ada rekaman</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="vn-record-btn" class="min-h-[38px] px-3 rounded-lg bg-[#B25E4D] hover:bg-[#944A3A] text-white text-[11px] font-semibold flex items-center gap-1.5 transition cursor-pointer">
+              <i class="fa-solid fa-microphone"></i> <span id="vn-record-label">Rekam</span>
+            </button>
+            <label class="min-h-[38px] px-3 rounded-lg bg-white hover:bg-surface-100 text-surface-700 text-[11px] font-semibold border border-surface-200 flex items-center gap-1.5 cursor-pointer transition">
+              <i class="fa-solid fa-upload text-accent-500"></i> Upload Audio
+              <input type="file" id="input-voice-file" accept="audio/*" class="hidden">
+            </label>
+            <button type="button" id="vn-clear-btn" class="hidden min-h-[38px] px-2.5 rounded-lg text-[11px] text-red-500 hover:bg-red-50 font-semibold transition cursor-pointer">
+              Hapus
+            </button>
+          </div>
+          <audio id="vn-preview-audio" controls class="hidden w-full h-8 mt-2"></audio>
+        </div>
+
         <div class="pt-2 flex items-center justify-end gap-2.5">
           <button type="button" id="cancel-add-modal-btn" class="min-h-[44px] px-4 py-2 rounded-xl bg-surface-100 hover:bg-surface-200 text-surface-700 text-xs font-semibold transition cursor-pointer">
             Batal
           </button>
-          <button type="submit" class="min-h-[44px] px-5 py-2.5 rounded-xl bg-surface-900 hover:bg-surface-800 text-white text-xs font-semibold uppercase tracking-wider shadow-sm transition cursor-pointer active:scale-98">
+          <button type="submit" id="add-modal-submit-btn" class="min-h-[44px] px-5 py-2.5 rounded-xl bg-surface-900 hover:bg-surface-800 text-white text-xs font-semibold uppercase tracking-wider shadow-sm transition cursor-pointer active:scale-98">
             Simpan Momen
           </button>
         </div>
@@ -665,6 +910,26 @@
         <div>
           <label class="block text-[11px] font-semibold text-surface-600 uppercase tracking-wider mb-1">Lirik / Quote Favorit</label>
           <textarea id="cfg-quote" rows="2" required class="w-full px-3.5 py-2.5 rounded-xl border border-surface-200 text-sm font-serif italic bg-surface-50"></textarea>
+        </div>
+
+        <div class="pt-2 border-t border-surface-100 space-y-2.5">
+          <p class="text-[11px] font-bold text-surface-700 uppercase tracking-wider flex items-center gap-1.5">
+            <i class="fa-solid fa-lock text-[#B25E4D]"></i> Keamanan PIN Pembuka
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[10px] font-semibold text-surface-500 uppercase tracking-wider mb-1">PIN (6 Digit)</label>
+              <input type="text" id="cfg-pin" maxlength="6" inputmode="numeric" pattern="[0-9]{6}" placeholder="021018" class="w-full px-3.5 py-2 rounded-xl border border-surface-200 text-sm font-mono bg-surface-50">
+            </div>
+            <label class="flex items-center gap-2 text-xs text-surface-700 font-medium cursor-pointer self-end pb-2">
+              <input type="checkbox" id="cfg-lock-enabled" class="w-4 h-4 accent-[#B25E4D] rounded">
+              Aktifkan layar kunci
+            </label>
+          </div>
+          <div>
+            <label class="block text-[10px] font-semibold text-surface-500 uppercase tracking-wider mb-1">Petunjuk PIN</label>
+            <input type="text" id="cfg-pin-hint" placeholder="Contoh: Tanggal jadian kita (DDMMYY)" class="w-full px-3.5 py-2 rounded-xl border border-surface-200 text-xs bg-surface-50">
+          </div>
         </div>
 
         <div class="pt-2">
@@ -765,59 +1030,23 @@
   </div>
 
 
-  <!-- ════════════════════════════════════════════════════════
-       MODAL: EXPORT & BACKUP
-       ════════════════════════════════════════════════════════ -->
-  <div id="export-modal" class="fixed inset-0 z-[9999] bg-black/60 backdrop-blur-sm hidden flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
-    <div class="bg-white rounded-2xl max-w-lg w-full p-4 sm:p-6 shadow-2xl border border-surface-200 relative my-6">
-      <button id="close-export-modal-btn" class="absolute top-3 right-3 w-10 h-10 flex items-center justify-center text-surface-400 hover:text-surface-700 text-lg transition cursor-pointer" aria-label="Tutup modal">
-        <i class="fa-solid fa-xmark"></i>
-      </button>
-
-      <div class="flex items-center gap-1.5 text-accent-600 font-semibold text-[11px] tracking-wider uppercase mb-0.5">
-        <i class="fa-solid fa-cloud text-xs"></i> Cadangan Data
-      </div>
-      <h3 class="font-serif text-xl font-bold text-surface-900 mb-1">Simpan Seluruh Kenangan</h3>
-      <p class="text-xs text-surface-500 mb-4 leading-relaxed">
-        Salin atau unduh data agar siap digunakan di perangkat lain.
-      </p>
-
-      <div class="space-y-3">
-        <textarea id="json-export-area" readonly rows="6" class="w-full p-3 font-mono text-xs bg-surface-50 border border-surface-200 rounded-xl text-surface-800"></textarea>
-
-        <div class="grid grid-cols-2 gap-2.5">
-          <button id="copy-json-btn" class="min-h-[44px] py-2.5 rounded-xl bg-surface-100 hover:bg-surface-200 text-surface-700 text-xs font-semibold transition flex items-center justify-center gap-1.5 cursor-pointer">
-            <i class="fa-regular fa-copy text-xs"></i> Salin
-          </button>
-          <button id="download-json-btn" class="min-h-[44px] py-2.5 rounded-xl bg-surface-900 hover:bg-surface-800 text-white text-xs font-semibold transition flex items-center justify-center gap-1.5 cursor-pointer">
-            <i class="fa-solid fa-download text-xs"></i> Unduh File
-          </button>
-        </div>
-
-        <div class="pt-2 border-t border-surface-100">
-          <label class="block text-[11px] font-semibold text-surface-600 uppercase tracking-wider mb-1">Impor Cadangan</label>
-          <input type="file" id="import-file-input" accept=".json" class="text-xs text-surface-500 file:mr-2 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-[11px] file:bg-surface-100 file:text-surface-700 hover:file:bg-surface-200 cursor-pointer">
-        </div>
-      </div>
-    </div>
-  </div>
-
-
   <!-- Toast Container -->
   <div id="toast-container" class="fixed bottom-20 md:bottom-6 right-3 z-[10100] flex flex-col gap-2 pointer-events-none max-w-[90vw] sm:max-w-md"></div>
 
 
   <!-- ════════════════════════════════════════════════════════
-       FOOTER
+       FOOTER (Editorial Monogram Colophon)
        ════════════════════════════════════════════════════════ -->
-  <footer class="pt-12 pb-24 md:pb-16 text-center border-t border-surface-200/50 mt-16">
+  <footer class="pt-16 pb-24 md:pb-20 text-center mt-12">
+    <div class="editorial-divider mb-12"></div>
     <div class="max-w-md mx-auto px-4">
-      <p class="font-serif text-sm text-surface-700 font-semibold mb-1">Chandra &amp; Reva</p>
-      <p class="text-[11px] text-surface-400">
-        "Do you think I have forgotten about you?" &bull; 02 Oktober 2018
+      <img src="assets/logo-crest.png" alt="C&R" class="w-9 h-9 mx-auto mb-3.5 opacity-80">
+      <p class="font-serif text-lg font-semibold text-[#151312] tracking-tight">Chandra <span class="italic text-[#A88346] font-medium">&amp;</span> Reva</p>
+      <p class="font-cormorant italic font-medium text-base text-[#4D453E] mt-1">
+        "Do you think I have forgotten about you?"
       </p>
-      <p class="text-[10px] text-surface-300 mt-2">
-        Dibuat dengan cinta &bull; By Chandra
+      <p class="text-[9.5px] uppercase tracking-[0.28em] text-[#9A9086] mt-4">
+        Archive MMXVIII &mdash; Present &bull; Crafted by Chandra
       </p>
     </div>
   </footer>
@@ -826,7 +1055,16 @@
   <!-- ═════════════════════════════════════════════════════════════════════════
        JAVASCRIPT ENGINE
        ═════════════════════════════════════════════════════════════════════════ -->
+  <script src="js/cloud-sync.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/features.js"></script>
+  <script>
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
 
 </body>
 </html>
