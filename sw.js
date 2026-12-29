@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cr-memoir-v3';
+const CACHE_NAME = 'cr-memoir-v4';
 const CORE_ASSETS = [
   './',
   './index.html',
