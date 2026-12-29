@@ -1124,3 +1124,79 @@ body.theme-obsidian .leaflet-popup-content-wrapper p { color: #BFB5AA !important
     margin-bottom: 1.4rem;
   }
 }
+
+/* ── Night Mode Complete Surface & Contrast Fixes ────────── */
+body.theme-obsidian [aria-label="Mode Tampilan Galeri"] {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border-color: rgba(216, 191, 146, 0.22) !important;
+}
+body.theme-obsidian .view-mode-btn:not(.active) {
+  color: #D4C9BC !important;
+}
+body.theme-obsidian .view-mode-btn:not(.active):hover {
+  background: rgba(216, 191, 146, 0.12) !important;
+  color: #FAF6F0 !important;
+}
+body.theme-obsidian #gallery-empty-state {
+  background: rgba(24, 22, 20, 0.85) !important;
+  border-color: rgba(216, 191, 146, 0.16) !important;
+}
+body.theme-obsidian #gallery-empty-state > div {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border-color: rgba(216, 191, 146, 0.18) !important;
+  color: #D8BF92 !important;
+}
+body.theme-obsidian #places-count-badge {
+  background: rgba(216, 191, 146, 0.12) !important;
+  border-color: rgba(216, 191, 146, 0.24) !important;
+  color: #E3CCA3 !important;
+}
+body.theme-obsidian #section-map span.uppercase,
+body.theme-obsidian #section-bucket .font-medium.text-\[\#151312\] {
+  color: #FAF6F0 !important;
+}
+body.theme-obsidian #open-add-memory-btn,
+body.theme-obsidian #map-search-btn,
+body.theme-obsidian #bucket-add-form button[type="submit"] {
+  background: #D8BF92 !important;
+  color: #151312 !important;
+  border: 1px solid #E8D5B0 !important;
+}
+body.theme-obsidian #open-add-memory-btn i,
+body.theme-obsidian #bucket-add-form button[type="submit"] i {
+  color: #151312 !important;
+}
+body.theme-obsidian #add-memory-modal label.cursor-pointer,
+body.theme-obsidian #cancel-add-modal-btn {
+  background: rgba(255, 255, 255, 0.07) !important;
+  border-color: rgba(216, 191, 146, 0.2) !important;
+  color: #EAE2D6 !important;
+}
+body.theme-obsidian #add-modal-submit-btn,
+body.theme-obsidian #config-form button[type="submit"],
+body.theme-obsidian #custom-music-form button[type="submit"] {
+  background: #D8BF92 !important;
+  color: #151312 !important;
+}
+body.theme-obsidian .archival-card-back .fly-to-map-btn {
+  color: #D4C9BC !important;
+}
+body.theme-obsidian .archival-card-back .fly-to-map-btn:hover {
+  color: #FAF6F0 !important;
+}
+body.theme-obsidian .archival-card-back .flip-card-btn {
+  border-color: transparent !important;
+  color: #BFB5AA !important;
+}
+body.theme-obsidian .archival-card-back .flip-card-btn:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #FAF6F0 !important;
+}
+body.theme-obsidian #bucket-list-container .bucket-toggle-btn {
+  border-color: rgba(216, 191, 146, 0.45);
+}
+body.theme-obsidian #bucket-list-container .bucket-toggle-btn.bg-\[\#151312\] {
+  background: #D8BF92 !important;
+  border-color: #D8BF92 !important;
+  color: #151312 !important;
+}
